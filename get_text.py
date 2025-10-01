@@ -4,7 +4,7 @@ import time
 
 # Open browser
 driver = webdriver.Chrome()
-driver.get("https://cnt-7d74f2ff-5130-4cc6-ba72-5bb04b65febe.containerhub.tripleten-services.com")   # Replace with actual Urban Routes URL
+driver.get("https://cnt-befaae68-df23-4023-b374-e1dc6aa9bd80.containerhub.tripleten-services.com")   # Replace with actual Urban Routes URL
 
 # Wait for page load
 time.sleep(2)
