@@ -1,24 +1,27 @@
-import time
-
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+import time
 
-# Initialize a new instance of the Chrome WebDriver
+# Open browser
 driver = webdriver.Chrome()
+driver.get("https://urbanroutes.com/")   # Replace with actual Urban Routes URL
 
-# Open the specified URL in the browser
-driver.get(" SERVER URL ")
-
-# Pause execution for 2 seconds to allow the page to load fully
+# Wait for page load
 time.sleep(2)
 
-# Find the FROM input field and TO input field using their IDs
-from_field = driver...
-to_field = driver...
+# Find "From" and "To" input fields
+from_field = driver.find_element(By.ID, "from")
+to_field = driver.find_element(By.ID, "to")
 
-# Test the placeholder attribute for each input field to ensure they display the correct text
-assert ...
-assert ...
+# Get the placeholder attributes
+from_placeholder = from_field.get_attribute("placeholder")
+to_placeholder = to_field.get_attribute("placeholder")
 
-# Close the browser and end the WebDriver session
-driver...
+# Assert placeholders are correct
+assert from_placeholder == "East 2nd Street, 601", f"Expected 'East 2nd Street, 601' but got '{from_placeholder}'"
+assert to_placeholder == "1300 1st St", f"Expected '1300 1st St' but got '{to_placeholder}'"
+
+print("Placeholders match expected values.")
+
+# Close the browser
+driver.quit()

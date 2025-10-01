@@ -1,13 +1,23 @@
 from selenium import webdriver
 
-driver = webdriver.Chrome()
-driver.maximize_window()
+def test_open_urban_routes():
+    # Create a new browser instance
+    driver = webdriver.Chrome()
 
-# Open the Urban Routes home page
-driver...
+    try:
+        # 1. Open the Urban Routes homepage
+        driver.get("https://urban-routes.tripleten-services.com/")
 
-# Check url contains tripleten-services.com
-assert ...
+        # 2. Verify that the URL contains 'tripleten-services.com'
+        assert "tripleten-services.com" in driver.current_url, \
+            f"URL check failed. Current URL: {driver.current_url}"
 
-# Close the browser
-driver...
+        print("✅ Test passed: URL contains 'tripleten-services.com'")
+
+    finally:
+        # 3. Close the browser
+        driver.quit()
+
+if __name__ == "__main__":
+    test_open_urban_routes()
+

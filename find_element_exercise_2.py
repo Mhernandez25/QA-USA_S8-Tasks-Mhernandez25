@@ -1,22 +1,21 @@
-import time
-
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+import time
 
-# Initialize a new instance of the Chrome WebDriver
+# Open browser
 driver = webdriver.Chrome()
+driver.get("https://urbanroutes.com/")   # Replace with the actual Urban Routes URL
 
-# Open the specified URL in the browser
-driver.get(" SERVER URL ")
-
-# Pause execution for 2 seconds to allow the page to load fully
+# Wait a moment for the page to load
 time.sleep(2)
 
-# Find all elements on the page using an XPath selector
-elements = driver...
+# Find all elements with class="dst-picker-marker" using XPath
+elements = driver.find_elements(By.XPATH, "//div[@class='dst-picker-marker']")
 
-# Check that the number of elements found is greater than 1 by using len()
-...
+# Assert that more than one element was found
+assert len(elements) > 1, "Expected more than one element, but found: " + str(len(elements))
 
-# Close the browser and end the WebDriver session
-driver...
+print(f"Found {len(elements)} elements with class='dst-picker-marker'.")
+
+# Close the browser
+driver.quit()

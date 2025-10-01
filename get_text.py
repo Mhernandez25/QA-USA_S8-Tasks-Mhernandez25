@@ -1,28 +1,29 @@
-import time
-
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+import time
 
+# Open browser
 driver = webdriver.Chrome()
-driver.get(" SERVER URL ")
+driver.get("https://cnt-7d74f2ff-5130-4cc6-ba72-5bb04b65febe.containerhub.tripleten-services.com")   # Replace with actual Urban Routes URL
 
-# Pause execution for 2 seconds to allow the page to load fully
+# Wait for page load
 time.sleep(2)
 
-# Find the FROM field and fill it in
-driver...
+# Fill in the "From" and "To" fields
+driver.find_element(By.ID, "from").send_keys("East 2nd Street, 601")
+driver.find_element(By.ID, "to").send_keys("1300 1st St")
 
-# Find the TO field and fill it in
-driver...
-
+# Wait a little for the modes to update
 time.sleep(2)
 
-# Get the text from "Fastest" mode
-mode = ...
+# Find the active mode and get its text
+active_mode = driver.find_element(By.XPATH, "//div[@class='mode active']")
+mode_text = active_mode.text
 
-time.sleep(2)
+# Assert that the active mode is "Fastest"
+assert mode_text == "Fastest", f"Expected 'Fastest' but got '{mode_text}'"
 
-# Assert that the text of the mode variable is "Fastest"
-assert ...
+print("Test passed: 'Fastest' mode is selected by default.")
 
+# Close the browser
 driver.quit()
