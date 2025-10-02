@@ -60,3 +60,37 @@ class UrbanRoutesPage:
 
     def is_car_search_modal_displayed(self) -> bool:
         return self.driver.find_element(*self.SEARCH_MODAL).is_displayed()
+import helpers
+from pages import UrbanRoutesPage
+from selenium import webdriver
+from selenium.webdriver import DesiredCapabilities
+
+
+class TestUrbanRoutes:
+
+    @classmethod
+    def setup_class(cls):
+        capabilities = DesiredCapabilities.CHROME
+        capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
+        cls.driver = webdriver.Chrome(desired_capabilities=capabilities)
+        if not helpers.is_url_reachable("https://urban-routes.tripleten-services.com/"):
+            raise Exception("URL not reachable")
+        cls.page = UrbanRoutesPage(cls.driver)
+
+    @classmethod
+    def teardown_class(cls):
+        cls.driver.quit()
+
+    def test_set_addresses(self):
+        self.page.set_from("Central Park")
+        self.page.set_to("Times Square")
+        self.page.call_taxi()
+        # Add assertions
+
+    def test_select_supportive_plan(self):
+        self.page.set_from("Central Park")
+        self.page.set_to("Times Square")
+        self.page.call_taxi()
+        self.page.select_supportive_plan()
+        # Example assertion: verify element active
+        assert "active" in self.page.driver.find_element(*self.page.SUPPORTIVE_PLAN).get_attribute("class")

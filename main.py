@@ -13,7 +13,7 @@ class TestUrbanRoutes:
         cls.driver = webdriver.Chrome(desired_capabilities=capabilities)
 
         # Move the URL check here
-        if not helpers.is_url_reachable("https://cnt-befaae68-df23-4023-b374-e1dc6aa9bd80.containerhub.tripleten-services.com"):
+        if not helpers.is_url_reachable("https://cnt-4c27f27a-a780-4929-a40b-84cc8d615c84.containerhub.tripleten-services.com"):
             raise Exception("Urban Routes URL is not reachable!")
 
     @classmethod
